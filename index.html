@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lua Rosa — Lingerie, Fitness & Moda Feminina</title>
+  <meta name="description" content="Lua Rosa: lingerie, roupa fitness e moda feminina com conforto, estilo e preço justo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{
+      --rose:#e66aa3;        /* rosa principal */
+      --rose-2:#d94a8f;      /* hover */
+      --nude:#f6eee9;        /* fundo */
+      --ink:#1f1f1f;         /* texto */
+      --soft:#ffffffcc;      /* vidro */
+      --gold:#d4af37;        /* detalhes */
+    }
+    html{scroll-behavior:smooth}
+    body{color:var(--ink); background:linear-gradient(180deg,var(--nude),#fff); font-family:'Lato',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    h1,h2,h3,.brand{font-family:'Playfair Display',serif}
+    .navbar{backdrop-filter:saturate(180%) blur(8px); background:rgba(255,255,255,.8)!important}
+    .navbar-brand{font-weight:800; letter-spacing:.6px; color:var(--rose)!important}
+    .btn-rose{background:var(--rose); border-color:var(--rose); color:#fff}
+    .btn-rose:hover{background:var(--rose-2); border-color:var(--rose-2); color:#fff}
+    .link-rose{color:var(--rose)}
+    .link-rose:hover{color:var(--rose-2)}
+    .hero-card{background:var(--soft); border:1px solid #ffffff80}
+    .chip{border-radius:999px; border:1px solid #00000010; padding:.35rem .9rem; cursor:pointer; transition:.2s}
+    .chip.active,.chip:hover{background:var(--rose); color:#fff; border-color:transparent; transform:translateY(-1px)}
+    .product-card{transition:transform .15s ease, box-shadow .15s ease}
+    .product-card:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.08)}
+    .product-card img{object-fit:cover; height:230px}
+    .price{font-weight:800}
+    .enlargeable{cursor:zoom-in}
+    .floating-whatsapp{position:fixed; bottom:16px; right:16px; z-index:1050}
+    footer a{text-decoration:none}
+    /* categorias */
+    .cat-card{position:relative; overflow:hidden; border-radius:1rem}
+    .cat-card img{height:220px; object-fit:cover; width:100%; filter:saturate(1.05)}
+    .cat-card .overlay{position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55)); display:flex; align-items:end; padding:1rem}
+    .cat-card h5{color:#fff; margin:0}
+    /* reveal on scroll */
+    .reveal{opacity:0; transform:translateY(12px); transition:.5s}
+    .reveal.show{opacity:1; transform:none}
+    /* carousel dots */
+    .dot{width:9px; height:9px; border-radius:999px; background:#fff; border:1px solid #fff; opacity:.8}
+    .dot.active{background:var(--rose); border-color:var(--rose)}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio">Lua Rosa</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#novidades">Novidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categorias">Categorias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-rose" target="_blank" href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1%20Lua%20Rosa!%20Quero%20fazer%20um%20pedido."><i class="bi bi-whatsapp"></i> WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO: Carrossel com CTA -->
+  <header id="inicio" class="pt-4">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="container py-5">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-6 order-lg-1 order-2">
+                <h1 class="display-5 fw-bold">Conforto que valoriza sua beleza</h1>
+                <p class="lead">Lingerie macia, modelagens inclusivas e acabamentos premium para todos os corpos.</p>
+                <div class="d-flex gap-2 mt-3">
+                  <a href="#novidades" class="btn btn-rose btn-lg"><i class="bi bi-bag-heart"></i> Ver Novidades</a>
+                  <a href="#categorias" class="btn btn-outline-dark btn-lg">Explorar categorias</a>
+                </div>
+              </div>
+              <div class="col-lg-6 order-lg-2 order-1">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop" class="rounded-4 shadow-sm w-100" alt="Modelo com lingerie" loading="eager">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="container py-5">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-6 order-2">
+                <h2 class="display-6 fw-bold">Fitness com atitude</h2>
+                <p class="lead">Peças firmes, respiráveis e estilosas para seus treinos — do aquecimento ao sprint.</p>
+                <a href="#categorias" class="btn btn-rose btn-lg">Ver Fitness</a>
+              </div>
+              <div class="col-lg-6 order-1">
+                <img src="https://images.unsplash.com/photo-1543168256-418811576931?q=80&w=1600&auto=format&fit=crop" class="rounded-4 shadow-sm w-100" alt="Modelo fitness" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="container py-5">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-6 order-2">
+                <h2 class="display-6 fw-bold">Casual chic de verdade</h2>
+                <p class="lead">Do trabalho ao café com amigas — looks versáteis, leves e modernos.</p>
+                <a href="#categorias" class="btn btn-rose btn-lg">Moda Feminina</a>
+              </div>
+              <div class="col-lg-6 order-1">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1600&auto=format&fit=crop" class="rounded-4 shadow-sm w-100" alt="Look casual" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="position-absolute bottom-0 start-50 translate-middle-x mb-3 d-flex gap-2">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NOVIDADES -->
+  <section id="novidades" class="py-5 border-top">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between mb-3">
+        <div>
+          <h2 class="mb-0">Novidades</h2>
+          <p class="text-muted">Peças recém-chegadas para você se apaixonar</p>
+        </div>
+        <a class="link-rose" href="#categorias">Ver tudo →</a>
+      </div>
+      <div class="row g-4" id="grid-novidades"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section id="categorias" class="py-5 border-top">
+    <div class="container">
+      <h2 class="mb-3">Categorias</h2>
+      <div class="row g-3">
+        <div class="col-md-4 reveal">
+          <a class="cat-card d-block" href="#filtro=lingerie" data-go="lingerie">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Categoria lingerie" loading="lazy">
+            <div class="overlay"><h5>Lingerie</h5></div>
+          </a>
+        </div>
+        <div class="col-md-4 reveal">
+          <a class="cat-card d-block" href="#filtro=fitness" data-go="fitness">
+            <img src="https://images.unsplash.com/photo-1543168256-418811576931?q=80&w=1200&auto=format&fit=crop" alt="Categoria fitness" loading="lazy">
+            <div class="overlay"><h5>Fitness</h5></div>
+          </a>
+        </div>
+        <div class="col-md-4 reveal">
+          <a class="cat-card d-block" href="#filtro=feminina" data-go="feminina">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1200&auto=format&fit=crop" alt="Categoria moda feminina" loading="lazy">
+            <div class="overlay"><h5>Moda Feminina</h5></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS / BUSCA -->
+  <section class="py-4 border-top">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-6">
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="chip active" data-cat="all">Tudo</button>
+            <button class="chip" data-cat="lingerie">Lingerie</button>
+            <button class="chip" data-cat="fitness">Fitness</button>
+            <button class="chip" data-cat="feminina">Moda Feminina</button>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input id="busca" class="form-control" placeholder="Buscar por nome ou descrição...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <main class="py-4">
+    <div class="container">
+      <div class="row g-4" id="grid-produtos"></div>
+    </div>
+  </main>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="py-5 border-top">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6 reveal">
+          <h2>Sobre a Lua Rosa</h2>
+          <p class="text-muted">Somos uma marca feita por mulheres, para mulheres. Unimos conforto, qualidade e estilo para que você se sinta confiante — da rotina aos treinos e ocasiões especiais.</p>
+          <ul class="list-unstyled">
+            <li class="mb-1"><i class="bi bi-check2-circle text-success"></i> Modelagens inclusivas e caimento impecável</li>
+            <li class="mb-1"><i class="bi bi-check2-circle text-success"></i> Atendimento carinhoso e ágil pelo WhatsApp</li>
+            <li class="mb-1"><i class="bi bi-check2-circle text-success"></i> Seleção responsável de materiais</li>
+          </ul>
+          <a href="#contato" class="btn btn-rose">Fale com a gente</a>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="p-4 rounded-4 hero-card shadow-sm">
+            <div class="ratio ratio-16x9 rounded-3 bg-light overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1520975619632-5b9dfc964dc5?q=80&w=1600&auto=format&fit=crop" class="w-100 h-100" alt="Equipe Lua Rosa" loading="lazy" style="object-fit:cover">
+            </div>
+            <small class="text-muted d-block mt-2">Dica: substitua por um vídeo institucional curto da equipe/loja.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- CONTATO -->
+  <section id="contato" class="py-5 border-top">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h3>Fale com a Lua Rosa</h3>
+          <p class="text-muted">Peça pelo WhatsApp ou acompanhe novidades no Instagram e Facebook.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="https://instagram.com/seuinstagram" target="_blank" class="btn btn-outline-dark"><i class="bi bi-instagram"></i> Instagram</a>
+            <a href="https://facebook.com/seufacebook" target="_blank" class="btn btn-outline-dark"><i class="bi bi-facebook"></i> Facebook</a>
+            <a href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1%20Lua%20Rosa!%20Tenho%20interesse." target="_blank" class="btn btn-rose"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 rounded-4 border bg-white">
+            <form onsubmit="enviarWhatsapp(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nome</label>
+                  <input class="form-control" id="nome" placeholder="Seu nome" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Produto</label>
+                  <input class="form-control" id="produto" placeholder="Ex.: Legging Power">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Mensagem</label>
+                  <textarea class="form-control" id="mensagem" rows="3" placeholder="Olá! Vi no site e tenho interesse..." required></textarea>
+                </div>
+                <div class="col-12 d-flex gap-2">
+                  <button class="btn btn-rose" type="submit"><i class="bi bi-send"></i> WhatsApp</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="py-4 border-top">
+    <div class="container d-flex flex-column flex-lg-row align-items-center justify-content-between gap-2">
+      <small class="text-muted">© <span id="year"></span> Lua Rosa — Lingerie & Moda Fitness</small>
+      <div class="d-flex gap-3">
+        <a href="https://instagram.com/seuinstagram" target="_blank" class="link-rose"><i class="bi bi-instagram"></i> Instagram</a>
+        <a href="https://facebook.com/seufacebook" target="_blank" class="link-rose"><i class="bi bi-facebook"></i> Facebook</a>
+        <a href="https://wa.me/55XXXXXXXXXXX" target="_blank" class="link-rose"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="btn btn-rose rounded-circle p-3 shadow floating-whatsapp" href="https://wa.me/55XXXXXXXXXXX?text=Ol%C3%A1!%20Vim%20do%20site%20Lua%20Rosa." target="_blank" aria-label="WhatsApp">
+    <i class="bi bi-whatsapp fs-3"></i>
+  </a>
+
+  <!-- MODAL PARA IMAGEM AMPLIADA -->
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-dark">
+        <div class="modal-body p-0">
+          <img id="modalImage" src="" alt="" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // ==================
+    // CATÁLOGO (EXEMPLO)
+    // ==================
+    const catalogo = [
+      // Lingerie
+      {cat:'lingerie', nome:'Conjunto Renda Soft', preco: 79.9, desc:'Conforto e sustentação no dia a dia.', img:'https://picsum.photos/seed/ling1/800/600', novo:true},
+      {cat:'lingerie', nome:'Sutiã Sem Bojo', preco: 49.9, desc:'Modelagem leve e respirável.', img:'https://picsum.photos/seed/ling2/800/600'},
+      {cat:'lingerie', nome:'Camisola Microfibra', preco: 69.9, desc:'Toque gelado e caimento perfeito.', img:'https://picsum.photos/seed/ling3/800/600'},
+      {cat:'lingerie', nome:'Body Modelador', preco: 99.9, desc:'Define a silhueta com conforto.', img:'https://picsum.photos/seed/ling4/800/600'},
+      // Fitness
+      {cat:'fitness', nome:'Legging Power', preco: 89.9, desc:'Compressão e zero transparência.', img:'https://picsum.photos/seed/fit1/800/600', novo:true},
+      {cat:'fitness', nome:'Top Suporte Alto', preco: 59.9, desc:'Para treinos de impacto.', img:'https://picsum.photos/seed/fit2/800/600'},
+      {cat:'fitness', nome:'Short Cintura Alta', preco: 49.9, desc:'Mobilidade e estilo.', img:'https://picsum.photos/seed/fit3/800/600'},
+      {cat:'fitness', nome:'Conjunto Legging + Top', preco: 159.9, desc:'Look pronto para treinar.', img:'https://picsum.photos/seed/fit4/800/600'},
+      // Moda Feminina
+      {cat:'feminina', nome:'Vestido Midi Floral', preco: 139.9, desc:'Elegante e leve para o dia.', img:'https://picsum.photos/seed/fem1/800/600', novo:true},
+      {cat:'feminina', nome:'Blusa Cetim', preco: 79.9, desc:'Toque suave e caimento perfeito.', img:'https://picsum.photos/seed/fem2/800/600'},
+      {cat:'feminina', nome:'Calça Wide', preco: 129.9, desc:'Modelagem moderna e confortável.', img:'https://picsum.photos/seed/fem3/800/600'},
+      {cat:'feminina', nome:'Jaqueta Jeans', preco: 159.9, desc:'Clássico que não sai de moda.', img:'https://picsum.photos/seed/fem4/800/600'}
+    ];
+
+    // Helper para montar botão de WhatsApp
+    const WHATS = ''; // TODO: substitua pelo número real
+
+    // =============
+    // RENDERIZAÇÃO
+    // =============
+    let filtroCat = 'all';
+    let termo = '';
+
+    function cardHTML(p){
+      const precoFmt = BRL.format(p.preco);
+      const msg = encodeURIComponent(`Tenho interesse no produto: ${p.nome} - ${precoFmt}`);
+      return `
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 reveal">
+        <div class="card product-card h-100 border-0 shadow-sm">
+          <div class="position-relative">
+            ${p.novo?'<span class="badge text-bg-danger position-absolute m-2">Novo</span>':''}
+            <img src="${p.img}" class="card-img-top enlargeable" alt="${p.nome}" loading="lazy">
+          </div>
+          <div class="card-body d-flex flex-column">
+            <span class="text-uppercase small text-muted">${p.cat}</span>
+            <h6 class="card-title mt-1 mb-1">${p.nome}</h6>
+            <p class="text-muted small flex-grow-1 mb-2">${p.desc}</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <strong class="price">${precoFmt}</strong>
+              <a class="btn btn-rose btn-sm" target="_blank" href="https://wa.me/${WHATS}?text=${msg}"><i class="bi bi-cart"></i> Comprar</a>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function render(){
+      const grid = document.getElementById('grid-produtos');
+      const itens = catalogo.filter(p=> (filtroCat==='all'||p.cat===filtroCat) &&
+                                       (p.nome.toLowerCase().includes(termo)||p.desc.toLowerCase().includes(termo)));
+      grid.innerHTML = itens.map(p=> cardHTML(p)).join('');
+      revealInit();
+    }
+
+    // Novidades: pegar 3 com novo=true
+    function renderNovidades(){
+      const grid = document.getElementById('grid-novidades');
+      const novas = catalogo.filter(p=>p.novo).slice(0,3);
+      grid.innerHTML = novas.map(p=> cardHTML(p)).join('');
+    }
+
+    // Interações filtros/chips
+    document.addEventListener('click', (e)=>{
+      const chip = e.target.closest('.chip');
+      const catLink = e.target.closest('[data-go]');
+      if(chip){
+        document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+        chip.classList.add('active');
+        filtroCat = chip.dataset.cat;
+        render();
+      }
+      if(catLink){
+        const to = catLink.dataset.go; // lingerie/fitness/feminina
+        filtroCat = to; // aplica filtro
+        document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active', x.dataset.cat===to));
+        document.getElementById('grid-produtos').scrollIntoView({behavior:'smooth'});
+        render();
+        e.preventDefault();
+      }
+      // Modal de imagem
+      const img = e.target.closest('.enlargeable');
+      if(img){
+        const modalEl = document.getElementById('imageModal');
+        document.getElementById('modalImage').src = img.src;
+        const bsModal = new bootstrap.Modal(modalEl);
+        bsModal.show();
+      }
+    });
+
+    // Busca
+    document.getElementById('busca').addEventListener('input', (e)=>{
+      termo = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    // Form → WhatsApp + e‑mail
+    function enviarWhatsapp(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const produto = document.getElementById('produto').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const base = `Olá, sou ${nome}. ${mensagem}${produto?` Produto: ${produto}.`:''}`;
+      const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(base)}`;
+      window.open(url,'_blank');
+      // e‑mail fallback
+      const mail = `mailto:contato@seudominio.com.br?subject=${encodeURIComponent('Contato – Lua Rosa')}&body=${encodeURIComponent(base)}`;
+      document.getElementById('mailto').href = mail;
+    }
+    window.enviarWhatsapp = enviarWhatsapp;
+
+    // Reveal on scroll
+    function revealInit(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(el=> el.target.classList.toggle('show', el.isIntersecting))
+      }, {threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    }
+
+    // Hero dots (indicadores manuais)
+    const hero = document.getElementById('heroCarousel');
+    hero.addEventListener('slid.bs.carousel', e=>{
+      const idx = [...hero.querySelectorAll('.carousel-item')].indexOf(e.relatedTarget);
+      hero.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===idx));
+    });
+
+    // Boot
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderNovidades();
+    render();
+  </script>
+
+  <!-- JSON-LD (dados estruturados) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ClothingStore",
+    "name":"Lua Rosa Moda Íntima & Fitness",
+    "address":{
+      "@type":"PostalAddress",
+      "addressLocality":"Arroio dos Ratos",
+      "addressRegion":"RS",
+      "addressCountry":"BR"
+    },
+    "url":"https://www.seudominio.com.br/",
+    "telephone":"+55-51-XXXXXXXXX",
+    "sameAs":["https://www.instagram.com/seuinstagram","https://facebook.com/seufacebook"]
+  }
+  </script>
+</body>
+</html>
